@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pet.nickname }}</title>
+</head>
+<body>
+    <h1>{{ pet.nickname }}</h1>
+    <p><strong>Порода:</strong> {{pet.breed}}</p>
+    <p><strong>Окрас:</strong> {{pet.color}}</p>
+    <p><strong>Возраст:</strong> {{pet.age}}</p>
+    <p><strong>Владелец:</strong> {{pet.owner.name}} (тел: {{ pet.owner.phone }})</p>
+
+    <a href="/">На главную</a>
+    <a href="/pet/{{ pet.id }}/edit/">Редактировать</a>
+    <a href="/pet/{{ pet.id }}/delete/">Удалить</a>
+</body>
+</html>

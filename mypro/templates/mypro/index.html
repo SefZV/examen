@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZV</title>
+    <style>
+        table{ border-collapse: collapse; width: 100%;}
+        th, td{ border: 3px solid #20dbe9; padding: 8px; text-align: left;}
+        th{background-color: #f2f2f2;}
+        .btn{ padding: 5px 10px; text-decoration: none; margin: 2px; display: inline-block;}
+        .btn-delete {background-color: red; color: white}
+        .btn-edit{background-color: rgb(76, 223, 76); color:white}
+    </style>
+</head>
+<body>
+    <h1>Список животных</h1>
+    <form method="get" style="margin-bottom: 20px;">
+        <input type="text" name="searth" placeholder="Поиск по кличе" value="{{ search_query }}">
+        <select name="breed">
+            <option value="">Все породы</option>
+            <option value="Лабрадор" {% if breed_filter == "Лабрадор" %}selected{% endif %}>Лабрадор</option>
+            <option value="Мейн-кун" {% if breed_filter == "Мейн-кун" %}selected{% endif %}>Мейн-кун</option>
+            <option value="Дворняга" {% if breed_filter == "Дворняга" %}selected{% endif %}>Дворняга</option>
+        </select>
+
+
+
+        <select name="sort">
+            <option value="nickname" {% if sort_by == "nickname"%}selected{% endif %}>Сортировать по кличке</option>
+            <option value="age" {%if sort_by == "age" %}selected{% endif %}> Сортировать по возрасту</option>
+        </select>
+
+
+        <button type="submit">Применить</button>
+    </form>
+
+
+<table>
+    <thead>
+        <tr>
+            <th>Кличка</th>
+            <th>Порода</th>
+            <th>Окрас</th>
+            <th>Возраст</th>
+            <th>Владелец</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pet in pets %}
+        <tr>
+            <td><a href="/pet/{{pet.id}}/">{{ pet.nickname }}</a></td>
+            <td>{{ pet.breed }}</td>
+            <td>{{ pet.color }}</td>
+            <td>{{ pet.age }}</td>
+            <td>{{ pet.owner.name }}</td>
+            <td>
+                <a href="/pet/{{ pet.id }}/edit/" class="btn btn-edit">Редактировать</a>
+                <a href="/pet/{{ pet.id }}/delete/" class="btn btn-delete">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+  
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Редактировать митомца</h1>
+    <form method="post">
+    {% csrf_token %}
+    <p>Кличка: <input type="text" name="nickname" value="{{ pet.nickname }}"></p>
+    <p>Порода: <input type="text" name="breed" value="{{ pet.breed }}"></p>
+    <p>Окрас: <input type="text" name="color" value="{{ pet.color }}"></p>
+    <p>Возраст: <input type="number" name="age" value="{{ pet.age }}"></p>
+    <button type="submit">Сохранить</button>
+</form>
+</body>
+</html>

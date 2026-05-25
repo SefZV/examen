@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удалить {{ pet.nickname }}</title>
+</head>
+<body>
+    <h1>Удалить питомца?</h1>
+    <p>Вы уверены что хотите удалить питомца</p> <strong>{{pet.nickname}}</strong>
+
+    <form method="post">
+        {% csrf_token %}
+        <button value="submit">Да, удалить</button>
+        <a href="/pet/{{ pet.id }}/">Отменить</a>
+    </form>
+    
+</body>
+</html>
